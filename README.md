@@ -2,13 +2,19 @@
 
 Windows için Türkçe masaüstü uygulaması. Geniş açıyla çekilmiş basketbol videolarında oyuncu grubunu ve top adaylarını takip eder, kadraj hareketlerini yumuşatır ve maç bölümlerini birleştirir.
 
-**v1.2.3** · Python / Tkinter · OpenCV · Ultralytics YOLO11s · FFmpeg
+Python / Tkinter · OpenCV · Ultralytics YOLO11s · FFmpeg
 
 ## Windows 10 / 11 (x64)
 
-**[Setup.exe indir](https://github.com/mustafacanuyanik/Basketbol-Reji-Odasi/releases/download/v1.2.3/Setup.exe)** · 369 MB
+**[Setup.exe indir](https://github.com/mustafacanuyanik/Basketbol-Reji-Odasi/releases/latest/download/Setup.exe)**
 
 Kurucuyu çalıştırın ve Başlat menüsünden **Basketbol Reji Odası** uygulamasını açın. Python, FFmpeg, FFprobe ve takip modeli pakete dahildir. Kurulum ve yerel video düzenleme çevrimdışı çalışır. Kurucu dijital imza taşımıyor. Windows yayıncı uyarısı gösterebilir.
+
+### Yeni sürüm oluşturma
+
+Depo yöneticisi güncel ana dalda GitHub Releases üzerinden yeni bir `vX.Y.Z` etiketiyle sürüm yayımlayabilir veya aynı biçimde bir etiketi Git ile gönderebilir. [Windows Setup](https://github.com/mustafacanuyanik/Basketbol-Reji-Odasi/actions/workflows/setup.yml) uygulamanın ve kurucunun sürümünü etiketten alır. Kurucuyu oluşturur, geçici bir klasöre kurar, arayüzü, çevrimdışı yükleme testlerini, modeli ve video birleştirmeyi kontrol eder. Başarılı olursa ilgili sürüme imzasız `Setup.exe` dosyasını ekler. Mevcut kurucunun üzerine yazmaz. Etiket önceden gönderildiyse sürüm sayfasını da otomatik oluşturur.
+
+Ana daldaki **Run workflow** yalnızca derleme ve test yapar. Başarısız bir sürüm işlemini Actions üzerinden yeniden çalıştırabilirsiniz. İş akışı yalnızca herkese açık asıl depoda, standart Windows çalıştırıcısında çalışır. Ücretli çalıştırıcı, önbellek veya Actions çıktı depolaması kullanmaz. Sürümler için iş akışını içeren bir commit seçin.
 
 ## Kaynak koddan kurulum (isteğe bağlı)
 

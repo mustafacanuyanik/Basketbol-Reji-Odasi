@@ -20,3 +20,9 @@
 **/.env*
 **/*.pem
 **/*.key
+!/windows.iss
+!/windows.lock
+!/build_windows.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/setup.yml
