@@ -1,0 +1,20 @@
+﻿Basketbol Reji Odası • 1.2.3
+
+VİDEO DÜZENLEME
+Dosyalar sekmesinde otomatik kadraj uygulanacak kayıtları seçin. Birleştirme listesine en az iki klip ekleyip sıralayın. Yalnızca birleştirmek için otomatik kadraj listesini boş bırakın. Ayarlar bölümünde çözünürlük ve performans profilini seçin. İlerleme sekmesinden başlatın. Kesintiden sonra aynı kaynaklarla devam etmek için proje klasörünü ve çalışma dosyalarını saklayın.
+
+YOUTUBE İLK KURULUMU (İSTEĞE BAĞLI)
+Yerel düzenleme için Google bağlantısı gerekmez. Uygulama ortak bir Google projesi veya yükleme sunucusu kullanmaz.
+
+1. https://console.cloud.google.com/ üzerinde kendi projenizi oluşturup seçin.
+2. API kitaplığında YouTube Data API v3 hizmetini etkinleştirin.
+3. Google Auth Platform'da uygulama adı, destek ve iletişim e-postasını girin. Kişisel hesap için External seçin. Testing modunda Audience bölümündeki Test users listesine kullanacağınız hesabı ekleyin.
+4. Data Access bölümünde https://www.googleapis.com/auth/youtube.upload kapsamını ekleyin.
+5. Clients bölümünde Create client > Desktop app seçin. Oluşturduğunuz OAuth istemcisinin JSON dosyasını indirin. API anahtarı veya hizmet hesabı dosyası kullanmayın.
+6. YouTube sekmesinde Google ile giriş yap düğmesine basın, kendi JSON dosyanızı seçin. Tarayıcıda doğru hesabı ve kanalı seçip yükleme izni verin. İlk denemede Gizli seçerek 5 sn gizli test düğmesini kullanabilirsiniz. Bu işlem onayınızla kanalınıza gerçek bir test videosu yükler.
+7. JSON dosyasını proje dışında güvenli bir yerde tutun. Uygulama bağlantı bilgilerini bu Windows kullanıcısına özel olarak şifreler. İstemciyi değiştirmek için Bağlantıyı kaldır düğmesini kullanın, ardından yeni JSON dosyanızı seçin. İndirdiğiniz özgün dosya silinmez.
+
+OTOMATİK YÜKLEME
+Her yeni işte YouTube sekmesinde başlık ve görünürlük seçin. Gizli seçeneğiyle başlayın. Birleştirme sonrası otomatik yüklemeyi işaretleyin. Başlatırken dosyaları ve görünürlüğü kontrol edip onaylayın. Herkese açık seçeneği videoyu yayınlayabilir. Bilgisayarı açık ve internete bağlı tutun. Yeni birleşik dosya doğrulandıktan sonra doğrudan YouTube'a gönderilir. Önceden tamamlanan dosyalar otomatik gönderilmez.
+
+Aktarım yarıda kalırsa YouTube Studio'yu kontrol edin ve gerekirse Yükle / sürdür düğmesini kullanın. Google test izninin süresi dolarsa yeniden bağlanın. Kota kendi Google Cloud projenize aittir. YouTube bazı projelerde videoyu gizli tutabilir. Son görünürlüğü Studio'da kontrol edin.
