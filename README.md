@@ -4,7 +4,13 @@ Windows için Türkçe masaüstü uygulaması. Geniş açıyla çekilmiş basket
 
 **v1.2.3** · Python / Tkinter · OpenCV · Ultralytics YOLO11s · FFmpeg
 
-## Başlangıç
+## Windows 10 / 11 (x64)
+
+**[Setup.exe indir](https://github.com/mustafacanuyanik/Basketbol-Reji-Odasi/releases/download/v1.2.3/Setup.exe)** · 369 MB
+
+Kurucuyu çalıştırın ve Başlat menüsünden **Basketbol Reji Odası** uygulamasını açın. Python, FFmpeg, FFprobe ve takip modeli pakete dahildir. Kurulum ve yerel video düzenleme çevrimdışı çalışır. Kurucu dijital imza taşımıyor. Windows yayıncı uyarısı gösterebilir.
+
+## Kaynak koddan kurulum (isteğe bağlı)
 
 1. Windows 10/11 üzerinde 64 bit Python (Tkinter ve pip dahil), FFmpeg ve FFprobe kurun. Üç komut da PATH üzerinden erişilebilir olmalı.
 2. Projeyi indirin. Proje dizininde PowerShell ile `./Kurulum.ps1` çalıştırın. Bu komut sanal ortam oluşturur, Python bağımlılıklarını kurar ve [YOLO11s ağırlıklarını](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11s.pt) indirip SHA-256 değerini doğrular.
