@@ -1,0 +1,77 @@
+name: Windows Setup
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+    paths: ['.github/workflows/setup.yml', 'build_windows.py', 'windows.iss', 'windows.lock']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-setup-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    if: github.repository == 'mustafacanuyanik/Basketbol-Reji-Odasi' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check version and existing installer
+        id: plan
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $publish = $env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_EVENT_NAME -ne 'workflow_dispatch'
+          if ($publish) {
+            $tag = $env:GITHUB_REF_NAME
+            if ($tag -cnotmatch '^v[0-9]+[.][0-9]+[.][0-9]+$') { throw 'Expected vX.Y.Z' }
+            $release = gh release view $tag --json assets 2>$null
+            if ($LASTEXITCODE -eq 0 -and 'Setup.exe' -in ($release | ConvertFrom-Json).assets.name) {
+              Write-Host 'Existing Setup.exe preserved.'
+              exit 0
+            }
+            'publish=yes' >> $env:GITHUB_OUTPUT
+          } else {
+            $tag = 'v0.0.0'
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          exit 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: steps.plan.outputs.tag != ''
+        with:
+          python-version: '3.15.2'
+          architecture: x64
+      - name: Build, install, test and uninstall
+        if: steps.plan.outputs.tag != ''
+        env:
+          VERSION_TAG: ${{ steps.plan.outputs.tag }}
+        run: python -B -u build_windows.py $env:VERSION_TAG
+      - name: Publish verified installer without replacing existing files
+        if: steps.plan.outputs.publish == 'yes'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: |
+          $file = 'build-windows/dist/Setup.exe'
+          $hash = 'sha256:' + (Get-FileHash $file).Hash.ToLowerInvariant()
+          gh release view $env:TAG --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG $file
+          } else {
+            gh release create $env:TAG $file --verify-tag --title "Basketbol Reji Odası $env:TAG" --notes "Windows x64 için imzasız Setup.exe. Python ve FFmpeg dahildir. $hash"
+          }
+          if ($LASTEXITCODE) { throw 'Release upload failed' }
+          $assets = (gh release view $env:TAG --json assets | ConvertFrom-Json).assets
+          $setup = $assets | Where-Object name -eq 'Setup.exe'
+          if ($setup.digest -ne $hash) { throw 'Remote SHA-256 mismatch' }
+          Write-Host $hash
